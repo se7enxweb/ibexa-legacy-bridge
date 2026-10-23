@@ -257,6 +257,12 @@ class Configuration implements EventSubscriberInterface
             }
 
             $imageSettings['image.ini/AliasSettings/AliasList'][] = $aliasName;
+            // Every listed alias needs a group of its own in image.ini, or the legacy kernel logs
+            // "No such group <alias> in ini file image.ini" and does not create the alias. A
+            // variation with no reference and none of the filters mapped below (only strip and
+            // upscale, for instance) would get no group. This marker creates the group without
+            // overriding anything a legacy image.ini sets for an alias of the same name.
+            $imageSettings["image.ini/$aliasName/ImageVariation"] = $aliasName;
             if (isset($aliasSettings['reference'])) {
                 $imageSettings["image.ini/$aliasName/Reference"] = $aliasSettings['reference'];
             }
